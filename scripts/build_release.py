@@ -17,7 +17,6 @@ def release_files(root=ROOT):
         "LICENSE.txt",
         "README.md",
         "changelog.txt",
-        "resources/__init__.py",
         "resources/icon.png",
         "resources/fanart.jpg",
         "resources/artwork/LICENSE.txt",

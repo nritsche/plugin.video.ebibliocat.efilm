@@ -11,6 +11,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <platform>all</platform>
+        <news>0.2.3: Prepare official Kodi submission with updated library artwork, packaging, and service metadata. Respect Kodi shutdown while waiting for locks and improve listing performance.</news>
         <summary lang="en_GB">Unofficial eBiblioCat eFilm movies and series</summary>
         <description lang="en_GB">Browse movies, genres, curated lists, and series with an eligible eBiblioCat library account. Borrowing requires confirmation and is subject to the service's loan limits. Playback availability depends on the provider, region, and device.</description>
         <summary lang="ca_ES">Pel·lícules i sèries d'eBiblioCat eFilm (no oficial)</summary>

@@ -95,7 +95,7 @@ class UI:
         finally:
             if not self._finished:
                 if self._playback:
-                    xbmcplugin.setResolvedUrl(self.addon_handle, False, xbmcgui.ListItem())
+                    xbmcplugin.setResolvedUrl(self.addon_handle, False, xbmcgui.ListItem(offscreen=True))
                 else:
                     xbmcplugin.endOfDirectory(self.addon_handle, succeeded=False)
                 self._finished = True
@@ -214,7 +214,7 @@ class UI:
         if folder.mode in ("all_movies", "movies") or folder.mode.startswith("genre:"):
             query.update(self.filters)
         query.update(extra or {})
-        item = xbmcgui.ListItem(folder.name)
+        item = xbmcgui.ListItem(folder.name, offscreen=True)
         self._set_info(item, {"title": folder.name})
         item.setArt({"thumb": folder.thumbnailImage, "icon": folder.iconImage})
         xbmcplugin.addDirectoryItem(self.addon_handle, buildUrl(query, self.base_url), item, isFolder=True)
@@ -235,7 +235,7 @@ class UI:
             if isinstance(video, FolderVideo):
                 self._add_folder(video)
             elif video:
-                item = xbmcgui.ListItem(video.title)
+                item = xbmcgui.ListItem(video.title, offscreen=True)
                 self._set_info(item, video.information)
                 item.setArt({"thumb": video.thumbnailImage, "icon": "DefaultVideo.png"})
                 item.setProperty("IsPlayable", "true")

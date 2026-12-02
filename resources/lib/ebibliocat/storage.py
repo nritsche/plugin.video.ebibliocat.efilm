@@ -8,6 +8,8 @@ import threading
 import time
 from pathlib import Path
 
+import xbmc
+
 from resources.lib.ebibliocat.errors import Cancelled, EfilmError
 
 _LOCKS = {}
@@ -57,12 +59,14 @@ def file_lock(directory, name, timeout=40, cancelled=None):
     with _LOCKS_GUARD:
         local = _LOCKS.setdefault(path, threading.Lock())
     deadline = time.monotonic() + timeout
+    monitor = xbmc.Monitor()
     while not local.acquire(blocking=False):
         if cancelled and cancelled():
             raise Cancelled()
         if time.monotonic() >= deadline:
             raise EfilmError("busy")
-        time.sleep(0.05)
+        if monitor.waitForAbort(0.05):
+            raise Cancelled()
     descriptor = None
     acquired = False
     try:
@@ -87,7 +91,8 @@ def file_lock(directory, name, timeout=40, cancelled=None):
             except (BlockingIOError, OSError):
                 if time.monotonic() >= deadline:
                     raise EfilmError("busy") from None
-                time.sleep(0.05)
+                if monitor.waitForAbort(0.05):
+                    raise Cancelled()
         yield
     except OSError as error:
         raise EfilmError("storage_error") from error

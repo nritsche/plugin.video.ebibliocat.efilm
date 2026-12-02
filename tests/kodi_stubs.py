@@ -1,6 +1,7 @@
 """Explicit Kodi boundary doubles; tests import the real application modules."""
 
 import sys
+import time
 import types
 from pathlib import Path
 from unittest.mock import Mock
@@ -63,7 +64,12 @@ def install():
     xbmc.getInfoLabel = Mock(return_value="21.2")
     xbmc.getCondVisibility = Mock(return_value=False)
     xbmc.executebuiltin = Mock()
-    xbmc.Monitor = Mock(return_value=Mock(abortRequested=Mock(return_value=False)))
+    xbmc.Monitor = Mock(
+        return_value=Mock(
+            abortRequested=Mock(return_value=False),
+            waitForAbort=Mock(side_effect=lambda timeout: time.sleep(timeout) or False),
+        )
+    )
     xbmcgui = types.ModuleType("xbmcgui")
     xbmcgui.ListItem = ListItem
     xbmcgui.NOTIFICATION_ERROR = "error"

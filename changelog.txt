@@ -1,4 +1,6 @@
 v0.2.3
+- Respect Kodi shutdown while waiting for storage locks and improve listing performance.
+- Add repository release notes and remove empty Python package files.
 - Prepare official Kodi submission with square opaque library artwork.
 - Use lower-case Python module filenames and omit unused artwork source from packages.
 - Simplify the entry point and update service website metadata.
