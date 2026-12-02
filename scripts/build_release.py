@@ -16,7 +16,6 @@ def release_files(root=ROOT):
         "addon.xml",
         "LICENSE.txt",
         "README.md",
-        "changelog.txt",
         "resources/icon.png",
         "resources/fanart.jpg",
         "resources/artwork/LICENSE.txt",

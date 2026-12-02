@@ -29,6 +29,7 @@ class ReleaseTest(unittest.TestCase):
                     any("/tests/" in name or "/tmp/" in name or "/.github/" in name for name in names)
                 )
                 self.assertIn("plugin.video.ebibliocat.efilm/resources/lib/ebibliocat/playback.py", names)
+                self.assertNotIn("plugin.video.ebibliocat.efilm/changelog.txt", names)
                 self.assertFalse(any(name.endswith(".svg") for name in names))
                 self.assertTrue(all(name == name.lower() for name in names if name.endswith(".py")))
                 archive.extractall(Path(temporary, "install"))
